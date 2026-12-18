@@ -67,7 +67,6 @@ html, body {
     border: 1px solid rgba(255,255,255,0.3);
     box-shadow: 0 8px 25px rgba(0,0,0,0.12);
     backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
 }
 
 .widget-top {
@@ -139,24 +138,12 @@ html, body {
     box-shadow: 0 5px 12px rgba(0,0,0,0.2);
 }
 
-.whatsapp, .phone {
+.phone {
     background: linear-gradient(145deg,#54e98c,#08a94c);
-}
-
-.instagram {
-    background: linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5);
 }
 
 .messages {
     background: linear-gradient(145deg,#63d7ff,#168be5);
-}
-
-.settings {
-    background: linear-gradient(145deg,#c8d0dc,#64748b);
-}
-
-.camera {
-    background: linear-gradient(145deg,#555,#111);
 }
 
 .browser {
@@ -167,6 +154,22 @@ html, body {
     background: linear-gradient(145deg,#ffdb68,#ff7d9c);
 }
 
+.camera {
+    background: linear-gradient(145deg,#777,#171717);
+}
+
+.settings {
+    background: linear-gradient(145deg,#c8d0dc,#64748b);
+}
+
+.whatsapp {
+    background: linear-gradient(145deg,#43e879,#08a94c);
+}
+
+.instagram {
+    background: linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5);
+}
+
 .dock {
     margin-top: auto;
     margin-bottom: 17px;
@@ -175,7 +178,6 @@ html, body {
     background: rgba(255,255,255,0.25);
     border: 1px solid rgba(255,255,255,0.3);
     backdrop-filter: blur(25px);
-    -webkit-backdrop-filter: blur(25px);
     display: flex;
     justify-content: space-around;
     align-items: center;
