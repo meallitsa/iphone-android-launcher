@@ -4,8 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#17152f">
-    <title>iOS 18 Launcher</title>
+    <meta name="theme-color" content="#25245b">
+    <title>iOS 18 Home Screen</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -14,12 +14,36 @@
 
     <header class="status">
         <span id="time">9:41</span>
-        <span class="status-icons">● ● ● ▰</span>
+        <span>● ● ● ▰</span>
     </header>
 
-    <section class="date-area">
+    <section class="welcome">
         <p id="date">Friday, December 18</p>
         <h1 id="clock">9:41</h1>
+    </section>
+
+    <section class="widgets">
+
+        <div class="widget calendar">
+            <div class="widget-top">
+                <span>CALENDAR</span>
+                <span>📅</span>
+            </div>
+            <h2 id="day-number">18</h2>
+            <p id="calendar-day">Friday</p>
+            <p class="event">No events today</p>
+        </div>
+
+        <div class="widget weather">
+            <div class="widget-top">
+                <span>WEATHER</span>
+                <span>☀️</span>
+            </div>
+            <h2>☀️</h2>
+            <p class="temperature">Sunny</p>
+            <p class="location">Dar es Salaam</p>
+        </div>
+
     </section>
 
     <section class="apps">
@@ -67,7 +91,6 @@
     </section>
 
     <footer class="dock">
-
         <button onclick="openApp('phone')">
             <span class="dock-icon phone">☎</span>
         </button>
@@ -83,7 +106,6 @@
         <button onclick="openApp('camera')">
             <span class="dock-icon camera">◉</span>
         </button>
-
     </footer>
 
     <div class="home-indicator"></div>
