@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#171d36">
+
+    <title>iPhone Launcher</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<main class="screen">
+
+    <header class="status">
+        <span id="time">09:41</span>
+        <span>● ● ● Wi-Fi ▰</span>
+    </header>
+
+    <section class="date-area">
+        <p id="date">Friday, December 18</p>
+        <h1 id="clock">09:41</h1>
+    </section>
+
+    <section class="apps">
+
+        <button class="app" onclick="openApp('whatsapp')">
+            <span class="app-icon whatsapp">☎</span>
+            <span>WhatsApp</span>
+        </button>
+
+        <button class="app" onclick="openApp('instagram')">
+            <span class="app-icon instagram">◎</span>
+            <span>Instagram</span>
+        </button>
+
+        <button class="app" onclick="openApp('phone')">
+            <span class="app-icon phone">☎</span>
+            <span>Phone</span>
+        </button>
+
+        <button class="app" onclick="openApp('messages')">
+            <span class="app-icon messages">●</span>
+            <span>Messages</span>
+        </button>
+
+    </section>
+
+    <footer class="dock">
+
+        <button onclick="openApp('phone')">
+            <span class="dock-icon phone">☎</span>
+        </button>
+
+        <button onclick="openApp('messages')">
+            <span class="dock-icon messages">●</span>
+        </button>
+
+        <button onclick="openApp('instagram')">
+            <span class="dock-icon instagram">◎</span>
+        </button>
+
+        <button onclick="openApp('whatsapp')">
+            <span class="dock-icon whatsapp">☎</span>
+        </button>
+
+    </footer>
+
+    <div class="home-indicator"></div>
+
+</main>
+
+<script src="script.js"></script>
+
+</body>
+</html>
