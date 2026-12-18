@@ -5,25 +5,30 @@
     box-sizing: border-box;
 }
 
-body {
+html, body {
+    width: 100%;
+    min-height: 100%;
     font-family: -apple-system, BlinkMacSystemFont,
                  "Segoe UI", sans-serif;
     color: white;
-    background: #10162e;
+    overflow: hidden;
 }
 
 .screen {
     width: 100%;
     min-height: 100vh;
-    padding: 15px 20px 25px;
+    min-height: 100dvh;
+    padding: 12px 20px 25px;
 
     background:
-        radial-gradient(circle at 20% 20%,
-        #7586d8 0%, transparent 35%),
-        radial-gradient(circle at 80% 60%,
-        #bd6b9e 0%, transparent 35%),
+        radial-gradient(ellipse at 15% 15%,
+        #ffb6dc 0%, transparent 35%),
+        radial-gradient(ellipse at 85% 25%,
+        #8b9dff 0%, transparent 38%),
+        radial-gradient(ellipse at 50% 85%,
+        #ff8b9e 0%, transparent 40%),
         linear-gradient(145deg,
-        #182c5a, #28204f, #10162e);
+        #382c83, #8b4b9f, #f18a9e);
 
     display: flex;
     flex-direction: column;
@@ -32,44 +37,52 @@ body {
 .status {
     display: flex;
     justify-content: space-between;
-    font-size: 14px;
-    font-weight: 600;
+    align-items: center;
     padding: 8px 5px;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.status-icons {
+    letter-spacing: 3px;
+    font-size: 13px;
 }
 
 .date-area {
     text-align: center;
-    margin-top: 65px;
+    margin-top: 55px;
     margin-bottom: 65px;
 }
 
 .date-area p {
     font-size: 17px;
-    margin-bottom: 5px;
+    font-weight: 500;
+    margin-bottom: 3px;
 }
 
 .date-area h1 {
-    font-size: 65px;
+    font-size: 70px;
     font-weight: 300;
-    letter-spacing: -3px;
+    letter-spacing: -4px;
 }
 
 .apps {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 35px 10px;
-    margin-top: 10px;
+    gap: 28px 12px;
+    margin-top: 5px;
 }
 
 .app {
     border: none;
-    background: none;
+    background: transparent;
     color: white;
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 7px;
     font-size: 11px;
+    font-weight: 500;
 }
 
 .app-icon, .dock-icon {
@@ -79,45 +92,69 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 32px;
+    font-size: 30px;
     color: white;
+    box-shadow: 0 5px 12px rgba(0,0,0,0.18);
 }
 
-.whatsapp, .phone {
-    background: #20c66b;
+.whatsapp {
+    background: linear-gradient(145deg,#43e879,#08a94c);
 }
 
 .instagram {
     background: linear-gradient(45deg,
-        #feda75, #fa7e1e, #d62976,
-        #962fbf, #4f5bd5);
+        #feda75,#fa7e1e,#d62976,
+        #962fbf,#4f5bd5);
+}
+
+.phone {
+    background: linear-gradient(145deg,#65e58c,#19b85b);
 }
 
 .messages {
-    background: #28a9e8;
+    background: linear-gradient(145deg,#63d7ff,#168be5);
+}
+
+.settings {
+    background: linear-gradient(145deg,#c8d0dc,#64748b);
+}
+
+.camera {
+    background: linear-gradient(145deg,#555,#111);
+}
+
+.browser {
+    background: linear-gradient(145deg,#70d8ff,#1683d9);
+}
+
+.photos {
+    background: linear-gradient(145deg,#ffdb68,#ff7d9c);
 }
 
 .dock {
     margin-top: auto;
     margin-bottom: 20px;
     padding: 13px 8px;
-    border-radius: 28px;
-    background: rgba(255,255,255,0.22);
-    backdrop-filter: blur(20px);
+    border-radius: 27px;
+    background: rgba(255,255,255,0.25);
+    border: 1px solid rgba(255,255,255,0.28);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
 
     display: flex;
     justify-content: space-around;
+    align-items: center;
 }
 
 .dock button {
-    background: none;
+    background: transparent;
     border: none;
 }
 
 .dock-icon {
     width: 52px;
     height: 52px;
-    border-radius: 14px;
+    border-radius: 15px;
 }
 
 .home-indicator {
