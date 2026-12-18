@@ -4,6 +4,7 @@ package com.iphone.launcher;
 import android.app.Activity;
 import android.os.Bundle;
 import android.content.Intent;
+import android.net.Uri;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.webkit.JavascriptInterface;
@@ -21,7 +22,6 @@ public class MainActivity extends Activity {
 
         webView.getSettings().setJavaScriptEnabled(true);
         webView.getSettings().setDomStorageEnabled(true);
-
         webView.setWebViewClient(new WebViewClient());
 
         webView.addJavascriptInterface(
@@ -31,9 +31,7 @@ public class MainActivity extends Activity {
 
         setContentView(webView);
 
-        webView.loadUrl(
-            "file:///android_asset/index.html"
-        );
+        webView.loadUrl("file:///android_asset/index.html");
     }
 
     public class AndroidBridge {
@@ -62,25 +60,45 @@ public class MainActivity extends Activity {
                         break;
 
                     case "phone":
-                        intent = new Intent(
-                            Intent.ACTION_DIAL
-                        );
+                        intent = new Intent(Intent.ACTION_DIAL);
                         break;
 
                     case "messages":
-                        intent = new Intent(
-                            Intent.ACTION_MAIN
-                        );
+                        intent = new Intent(Intent.ACTION_MAIN);
                         intent.addCategory(
                             Intent.CATEGORY_APP_MESSAGING
+                        );
+                        break;
+
+                    case "settings":
+                        intent = new Intent(
+                            android.provider.Settings.ACTION_SETTINGS
+                        );
+                        break;
+
+                    case "camera":
+                        intent = new Intent(
+                            android.provider.MediaStore.ACTION_IMAGE_CAPTURE
+                        );
+                        break;
+
+                    case "browser":
+                        intent = new Intent(
+                            Intent.ACTION_VIEW,
+                            Uri.parse("https://www.google.com")
+                        );
+                        break;
+
+                    case "photos":
+                        intent = new Intent(
+                            Intent.ACTION_VIEW,
+                            Uri.parse("content://media/internal/images/media")
                         );
                         break;
                 }
 
                 if (intent != null &&
-                    intent.resolveActivity(
-                        getPackageManager()
-                    ) != null) {
+                    intent.resolveActivity(getPackageManager()) != null) {
 
                     startActivity(intent);
 
@@ -91,7 +109,6 @@ public class MainActivity extends Activity {
                         Toast.LENGTH_SHORT
                     ).show();
                 }
-
             });
         }
     }
