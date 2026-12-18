@@ -5,26 +5,23 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#25245b">
-    <title>iOS 18 Home Screen</title>
+    <title>iOS 18 Launcher</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <main class="screen">
 
-    <!-- STATUS BAR -->
     <header class="status">
         <span id="time">9:41</span>
-        <span>● ● ● ▰</span>
+        <span class="status-icons">● ● ● ▰</span>
     </header>
 
-    <!-- CLOCK -->
     <section class="welcome">
         <p id="date">Friday, December 18</p>
         <h1 id="clock">9:41</h1>
     </section>
 
-    <!-- WIDGETS -->
     <section class="widgets">
 
         <div class="widget calendar">
@@ -49,7 +46,6 @@
 
     </section>
 
-    <!-- APP ICONS -->
     <section class="apps">
 
         <button class="app" onclick="openApp('phone')">
@@ -94,7 +90,6 @@
 
     </section>
 
-    <!-- BOTTOM DOCK -->
     <footer class="dock">
 
         <button onclick="openApp('phone')">
@@ -115,11 +110,116 @@
 
     </footer>
 
-    <!-- HOME INDICATOR -->
     <div class="home-indicator"></div>
 
 </main>
 
+<!-- IPHONE STYLE CONTROL CENTER -->
+<div id="control-center" class="control-center">
+
+    <div class="cc-header">
+        <h2>Control Center</h2>
+        <button onclick="closeControlCenter()">✕</button>
+    </div>
+
+    <div class="cc-grid">
+
+        <button onclick="openApp('wifi')">
+            <span>📶</span>
+            Wi-Fi
+        </button>
+
+        <button onclick="openApp('bluetooth')">
+            <span>ᛒ</span>
+            Bluetooth
+        </button>
+
+        <button onclick="openApp('airplane')">
+            <span>✈️</span>
+            Airplane
+        </button>
+
+        <button onclick="openApp('battery')">
+            <span>🔋</span>
+            Battery
+        </button>
+
+        <button onclick="openApp('display')">
+            <span>☀️</span>
+            Display
+        </button>
+
+        <button onclick="openApp('sound')">
+            <span>🔊</span>
+            Sound
+        </button>
+
+    </div>
+
+    <div class="cc-slider">
+        <label>Brightness</label>
+        <input type="range" min="0" max="100" value="75">
+    </div>
+
+    <div class="cc-slider">
+        <label>Volume</label>
+        <input type="range" min="0" max="100" value="60">
+    </div>
+
+    <p class="cc-note">
+        Tap controls to open Android settings.
+    </p>
+
+    <div class="cc-home-indicator"></div>
+
+</div>
+
 <script src="script.js"></script>
+
+<script>
+const controlCenter = document.getElementById("control-center");
+
+let startX = 0;
+let startY = 0;
+
+function openControlCenter() {
+    controlCenter.classList.add("visible");
+}
+
+function closeControlCenter() {
+    controlCenter.classList.remove("visible");
+}
+
+document.addEventListener("touchstart", function(event) {
+    startX = event.touches[0].clientX;
+    startY = event.touches[0].clientY;
+}, { passive: true });
+
+document.addEventListener("touchend", function(event) {
+    const endX = event.changedTouches[0].clientX;
+    const endY = event.changedTouches[0].clientY;
+
+    const diffY = endY - startY;
+    const diffX = endX - startX;
+
+    if (
+        !controlCenter.classList.contains("visible") &&
+        startY < 70 &&
+        startX > window.innerWidth * 0.65 &&
+        diffY > 65 &&
+        Math.abs(diffX) < 100
+    ) {
+        openControlCenter();
+    }
+
+    if (
+        controlCenter.classList.contains("visible") &&
+        diffY < -65
+    ) {
+        closeControlCenter();
+    }
+}, { passive: true });
+</script>
+
 </body>
 </html>
