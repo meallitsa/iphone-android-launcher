@@ -5,6 +5,7 @@ import android.app.Activity;
 import android.os.Bundle;
 import android.content.Intent;
 import android.net.Uri;
+import android.provider.Settings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.webkit.JavascriptInterface;
@@ -30,7 +31,6 @@ public class MainActivity extends Activity {
         );
 
         setContentView(webView);
-
         webView.loadUrl("file:///android_asset/index.html");
     }
 
@@ -47,16 +47,12 @@ public class MainActivity extends Activity {
 
                     case "whatsapp":
                         intent = getPackageManager()
-                            .getLaunchIntentForPackage(
-                                "com.whatsapp"
-                            );
+                            .getLaunchIntentForPackage("com.whatsapp");
                         break;
 
                     case "instagram":
                         intent = getPackageManager()
-                            .getLaunchIntentForPackage(
-                                "com.instagram.android"
-                            );
+                            .getLaunchIntentForPackage("com.instagram.android");
                         break;
 
                     case "phone":
@@ -65,15 +61,11 @@ public class MainActivity extends Activity {
 
                     case "messages":
                         intent = new Intent(Intent.ACTION_MAIN);
-                        intent.addCategory(
-                            Intent.CATEGORY_APP_MESSAGING
-                        );
+                        intent.addCategory(Intent.CATEGORY_APP_MESSAGING);
                         break;
 
                     case "settings":
-                        intent = new Intent(
-                            android.provider.Settings.ACTION_SETTINGS
-                        );
+                        intent = new Intent(Settings.ACTION_SETTINGS);
                         break;
 
                     case "camera":
@@ -95,6 +87,30 @@ public class MainActivity extends Activity {
                             Uri.parse("content://media/internal/images/media")
                         );
                         break;
+
+                    case "wifi":
+                        intent = new Intent(Settings.ACTION_WIFI_SETTINGS);
+                        break;
+
+                    case "bluetooth":
+                        intent = new Intent(Settings.ACTION_BLUETOOTH_SETTINGS);
+                        break;
+
+                    case "display":
+                        intent = new Intent(Settings.ACTION_DISPLAY_SETTINGS);
+                        break;
+
+                    case "sound":
+                        intent = new Intent(Settings.ACTION_SOUND_SETTINGS);
+                        break;
+
+                    case "airplane":
+                        intent = new Intent(Settings.ACTION_AIRPLANE_MODE_SETTINGS);
+                        break;
+
+                    case "battery":
+                        intent = new Intent(Settings.ACTION_BATTERY_SAVER_SETTINGS);
+                        break;
                 }
 
                 if (intent != null &&
@@ -105,7 +121,7 @@ public class MainActivity extends Activity {
                 } else {
                     Toast.makeText(
                         MainActivity.this,
-                        "App unavailable",
+                        "Setting or app unavailable",
                         Toast.LENGTH_SHORT
                     ).show();
                 }
