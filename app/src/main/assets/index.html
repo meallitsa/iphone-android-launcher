@@ -12,16 +12,19 @@
 
 <main class="screen">
 
+    <!-- STATUS BAR -->
     <header class="status">
         <span id="time">9:41</span>
         <span>● ● ● ▰</span>
     </header>
 
+    <!-- CLOCK -->
     <section class="welcome">
         <p id="date">Friday, December 18</p>
         <h1 id="clock">9:41</h1>
     </section>
 
+    <!-- WIDGETS -->
     <section class="widgets">
 
         <div class="widget calendar">
@@ -46,17 +49,8 @@
 
     </section>
 
+    <!-- APP ICONS -->
     <section class="apps">
-
-        <button class="app" onclick="openApp('whatsapp')">
-            <span class="app-icon whatsapp">◉</span>
-            <span>WhatsApp</span>
-        </button>
-
-        <button class="app" onclick="openApp('instagram')">
-            <span class="app-icon instagram">◎</span>
-            <span>Instagram</span>
-        </button>
 
         <button class="app" onclick="openApp('phone')">
             <span class="app-icon phone">☎</span>
@@ -68,29 +62,41 @@
             <span>Messages</span>
         </button>
 
+        <button class="app" onclick="openApp('browser')">
+            <span class="app-icon browser">🧭</span>
+            <span>Safari</span>
+        </button>
+
+        <button class="app" onclick="openApp('photos')">
+            <span class="app-icon photos">🌸</span>
+            <span>Photos</span>
+        </button>
+
+        <button class="app" onclick="openApp('camera')">
+            <span class="app-icon camera">📷</span>
+            <span>Camera</span>
+        </button>
+
         <button class="app" onclick="openApp('settings')">
             <span class="app-icon settings">⚙</span>
             <span>Settings</span>
         </button>
 
-        <button class="app" onclick="openApp('camera')">
-            <span class="app-icon camera">◉</span>
-            <span>Camera</span>
+        <button class="app" onclick="openApp('whatsapp')">
+            <span class="app-icon whatsapp">◉</span>
+            <span>WhatsApp</span>
         </button>
 
-        <button class="app" onclick="openApp('browser')">
-            <span class="app-icon browser">🌐</span>
-            <span>Browser</span>
-        </button>
-
-        <button class="app" onclick="openApp('photos')">
-            <span class="app-icon photos">✿</span>
-            <span>Photos</span>
+        <button class="app" onclick="openApp('instagram')">
+            <span class="app-icon instagram">◎</span>
+            <span>Instagram</span>
         </button>
 
     </section>
 
+    <!-- BOTTOM DOCK -->
     <footer class="dock">
+
         <button onclick="openApp('phone')">
             <span class="dock-icon phone">☎</span>
         </button>
@@ -100,14 +106,16 @@
         </button>
 
         <button onclick="openApp('browser')">
-            <span class="dock-icon browser">🌐</span>
+            <span class="dock-icon browser">🧭</span>
         </button>
 
         <button onclick="openApp('camera')">
-            <span class="dock-icon camera">◉</span>
+            <span class="dock-icon camera">📷</span>
         </button>
+
     </footer>
 
+    <!-- HOME INDICATOR -->
     <div class="home-indicator"></div>
 
 </main>
