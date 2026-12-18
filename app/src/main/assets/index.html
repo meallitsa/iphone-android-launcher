@@ -3,34 +3,29 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
-    <meta name="theme-color" content="#171d36">
-
-    <title>iPhone Launcher</title>
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#17152f">
+    <title>iOS 18 Launcher</title>
     <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
 <main class="screen">
 
     <header class="status">
-        <span id="time">09:41</span>
-        <span>● ● ● Wi-Fi ▰</span>
+        <span id="time">9:41</span>
+        <span class="status-icons">● ● ● ▰</span>
     </header>
 
     <section class="date-area">
         <p id="date">Friday, December 18</p>
-        <h1 id="clock">09:41</h1>
+        <h1 id="clock">9:41</h1>
     </section>
 
     <section class="apps">
 
         <button class="app" onclick="openApp('whatsapp')">
-            <span class="app-icon whatsapp">☎</span>
+            <span class="app-icon whatsapp">◉</span>
             <span>WhatsApp</span>
         </button>
 
@@ -49,6 +44,26 @@
             <span>Messages</span>
         </button>
 
+        <button class="app" onclick="openApp('settings')">
+            <span class="app-icon settings">⚙</span>
+            <span>Settings</span>
+        </button>
+
+        <button class="app" onclick="openApp('camera')">
+            <span class="app-icon camera">◉</span>
+            <span>Camera</span>
+        </button>
+
+        <button class="app" onclick="openApp('browser')">
+            <span class="app-icon browser">🌐</span>
+            <span>Browser</span>
+        </button>
+
+        <button class="app" onclick="openApp('photos')">
+            <span class="app-icon photos">✿</span>
+            <span>Photos</span>
+        </button>
+
     </section>
 
     <footer class="dock">
@@ -61,12 +76,12 @@
             <span class="dock-icon messages">●</span>
         </button>
 
-        <button onclick="openApp('instagram')">
-            <span class="dock-icon instagram">◎</span>
+        <button onclick="openApp('browser')">
+            <span class="dock-icon browser">🌐</span>
         </button>
 
-        <button onclick="openApp('whatsapp')">
-            <span class="dock-icon whatsapp">☎</span>
+        <button onclick="openApp('camera')">
+            <span class="dock-icon camera">◉</span>
         </button>
 
     </footer>
@@ -76,6 +91,5 @@
 </main>
 
 <script src="script.js"></script>
-
 </body>
 </html>
