@@ -8,7 +8,7 @@
 
     <application
         android:allowBackup="false"
-        android:label="iPhone Launcher"
+        android:label="Mwipa hymnal"
         android:theme="@android:style/Theme.Material.Light.NoActionBar">
 
         <activity
