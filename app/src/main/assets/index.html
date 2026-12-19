@@ -1,225 +1,755 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#25245b">
-    <title>iOS 18 Launcher</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071b12">
+<title>MWIPA HOME HYMNAL</title>
+<style>
+:root{--green:#071b12;--green2:#0c2b1d;--gold:#d5ad55;--cream:#fffaf0;--text:#24352b;--muted:#718075}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:Arial,sans-serif;background:var(--cream);color:var(--text)}
+button{cursor:pointer}
+
+@font-face{
+  font-family:"MwipaCustomTitle";
+  src:url("customfont1.otf") format("opentype");
+  font-weight:normal;
+  font-style:normal;
+  font-display:swap;
+}
+
+header{background:linear-gradient(145deg,#020b06,#071b12 55%,#103522);color:white;padding:11px 12px;text-align:center;border-bottom:3px solid var(--gold)}
+.brand{font-family:"MwipaCustomTitle",cursive;font-size:25px;font-weight:normal;line-height:1.35;text-transform:uppercase;letter-spacing:2px}
+.tagline{margin-top:5px;font-size:12px;line-height:1.35;color:#e4d7b5}
+.onevoice-logo{display:block;width:100%;max-width:300px;max-height:105px;height:auto;object-fit:contain;margin:0 auto 8px;border-radius:5px}
+.language{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:9px;flex-wrap:wrap}
+.language button{border:1px solid #b99a55;background:transparent;color:white;border-radius:20px;padding:6px 13px;font-weight:bold;font-size:12px}
+.language button.active{background:var(--gold);color:var(--green)}
+.language .settings-button{border-color:#d5ad55;background:#ffffff12;color:#f5dfaa}
+
+main{padding:17px;max-width:650px;margin:auto}
+.search{width:100%;padding:14px 16px;border:1px solid #ded8c9;border-radius:13px;font-size:15px;background:white;margin-bottom:15px}
+.tabs{display:flex;gap:10px;margin-bottom:17px}
+.tabs button{flex:1;border:0;border-radius:12px;padding:12px;background:#e9e5d9;color:var(--green);font-weight:bold}
+.tabs button.active{background:var(--green);color:white}
+.section-title{color:var(--green);font-size:19px;margin:8px 0 15px}
+.hymn{background:white;padding:16px;border-radius:15px;margin-bottom:12px;display:flex;align-items:center;gap:13px;box-shadow:0 3px 12px #0000000b;border:1px solid #eee9dc;cursor:pointer;transition:transform .2s,background .2s}
+.hymn:active{transform:scale(.975);background:#f4efdf}
+.hymn-number{width:47px;height:47px;flex-shrink:0;border-radius:13px;display:flex;justify-content:center;align-items:center;background:#e9e3d1;color:var(--green);font-weight:bold}
+.hymn-info{flex:1;min-width:0}
+.hymn-title{font-weight:bold;font-size:15px;line-height:1.4}
+.hymn-subtitle{color:var(--muted);font-size:12px;margin-top:5px}
+.arrow{color:var(--gold);font-size:23px}
+.heart{color:#c44b55;font-size:20px;padding:5px}
+.empty{text-align:center;color:var(--muted);padding:35px 15px;line-height:1.6}
+footer{text-align:center;padding:25px 15px;color:#8b938a;font-size:12px}
+#settingsPanel{display:none;background:white;border:1px solid #ded8c8;border-radius:15px;padding:17px;margin-bottom:18px;box-shadow:0 3px 12px #0000000b}
+#settingsPanel h2{color:var(--green);margin:0 0 8px;font-size:20px}
+.settings-description{color:var(--muted);font-size:13px;line-height:1.6}
+#settingsPanel label{display:block;color:var(--green);font-size:13px;font-weight:bold;margin:14px 0 7px}
+#settingsPanel select,#settingsPanel textarea,#settingsPanel input{display:block;width:100%;padding:12px;border:1px solid #d8d1bf;border-radius:10px;background:#fffdf7;color:var(--text);font-size:14px}
+#settingsPanel textarea{min-height:100px;resize:vertical;line-height:1.7}
+.settings-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.settings-actions button,.section-card button{border:0;border-radius:10px;padding:11px 14px;font-weight:bold}
+.save-lyrics{background:var(--green);color:white}
+.reset-lyrics{background:#eee8d9;color:var(--green)}
+.close-settings{background:#f7f2e5;color:#765b24;border:1px solid #d5ad55!important}
+#settingsMessage,#newHymnMessage{color:#55744f;font-size:13px;line-height:1.5;min-height:18px}
+.settings-divider{border:0;border-top:1px solid #eee5d2;margin:23px 0}
+.section-card{background:#f7f2e5;padding:12px;margin-top:9px;border-radius:10px}
+.section-card strong{color:var(--green)}
+.section-card p{white-space:pre-line;font-size:13px;line-height:1.5}
+.section-card button{padding:8px 12px}
+#songIntro{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;text-align:center;padding:30px;color:white;background:radial-gradient(circle at top right,#17452e 0%,transparent 42%),linear-gradient(145deg,#020805,#071b12 60%,#0c2b1d);opacity:0}
+#songIntro.show{display:flex;animation:introFade .7s ease forwards}
+.intro-content{width:100%;max-width:500px;animation:introRise .8s ease both}
+.intro-label{color:#e3c77f;text-transform:uppercase;letter-spacing:4px;font-size:12px;margin-bottom:30px}
+.intro-number{font-size:78px;line-height:1;font-weight:bold;color:var(--gold);margin-bottom:25px}
+.intro-line{width:75px;height:3px;background:var(--gold);margin:0 auto 27px}
+.intro-title{font-size:30px;line-height:1.35;font-weight:bold;margin:0 auto 13px}
+.intro-subtitle{font-size:17px;line-height:1.5;color:#d5dfd7}
+#reader{display:none;position:fixed;inset:0;z-index:20;background:var(--cream);overflow-y:auto;opacity:0}
+#reader.visible{display:block;animation:readerReveal .7s ease forwards}
+.reader-header{background:linear-gradient(145deg,#020b06,#071b12 60%,#103522);color:white;padding:18px;padding-top:calc(18px + env(safe-area-inset-top));border-bottom:4px solid var(--gold)}
+.reader-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.back-button,.screen-button{border:1px solid #ffffff55;background:#ffffff12;color:white;padding:9px 13px;border-radius:20px;font-size:13px}
+.reader-number{color:var(--gold);font-weight:bold;font-size:14px;letter-spacing:1px;margin-top:18px;margin-bottom:9px}
+.reader-title{font-size:24px;line-height:1.35;font-weight:bold}
+.reader-subtitle{color:#d5dfd7;margin-top:8px;font-size:15px}
+.reader-body{max-width:650px;margin:auto;padding:18px 20px 35px;min-height:55vh}
+.page-label{text-align:center;color:#9a824c;font-size:13px;font-weight:bold;letter-spacing:2px;margin-top:12px}
+.lyrics{white-space:pre-line;font-size:19px;line-height:1.9;text-align:center;color:#283a2e;padding:25px 8px;min-height:250px;display:flex;flex-direction:column;justify-content:center;border-radius:15px;touch-action:manipulation;user-select:none;transition:opacity .3s,transform .3s}
+.lyrics.changing{opacity:0;transform:translateX(20px)}
+.unavailable{color:#879187;font-size:16px;font-style:italic;line-height:1.7}
+.all-song{white-space:pre-line;font-size:17px;line-height:1.9;text-align:center;padding:20px 8px}
+.verse-heading{color:#9a824c;font-weight:bold;letter-spacing:2px;margin:22px 0 10px}
+.page-progress{display:flex;justify-content:center;gap:7px;margin:12px 0}
+.page-dot{width:7px;height:7px;border-radius:50%;background:#d9d3c4;transition:all .3s}
+.page-dot.active{width:22px;border-radius:8px;background:var(--gold)}
+.tap-hint{text-align:center;color:#829084;font-size:12px;margin-top:12px}
+.reader-actions{display:flex;gap:9px;margin-top:16px}
+.reader-actions button{flex:1;border:0;padding:13px 8px;border-radius:12px;background:var(--green);color:white;font-weight:bold;font-size:13px}
+.mode-button{background:#e9e3d1!important;color:var(--green)!important}
+#focusControls{display:none;position:fixed;left:0;right:0;bottom:calc(12px + env(safe-area-inset-bottom));z-index:999999;justify-content:center;align-items:center;gap:18px;padding:8px 12px}
+#focusControls button{min-width:48px;height:43px;border:1px solid #b99a55;border-radius:12px;background:#071b12;color:#f5d98f;font-size:24px;box-shadow:0 3px 10px #0002;touch-action:manipulation}
+#focusControls .exit-focus{min-width:0;padding:0 16px;font-size:13px;font-weight:bold;background:#7b2525;color:white;border-color:#7b2525}
+#reader.focus-reading,#reader:fullscreen{background:var(--cream);overflow:hidden}
+#reader.focus-reading .reader-header,#reader:fullscreen .reader-header,#reader.focus-reading .page-progress,#reader:fullscreen .page-progress,#reader.focus-reading .tap-hint,#reader:fullscreen .tap-hint,#reader.focus-reading .reader-actions,#reader:fullscreen .reader-actions{display:none!important}
+#reader.focus-reading .reader-body,#reader:fullscreen .reader-body{width:100%;max-width:none;height:100%;min-height:100%;padding:calc(25px + env(safe-area-inset-top)) 24px calc(75px + env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:center;align-items:center}
+#reader.focus-reading .page-label,#reader:fullscreen .page-label{display:block;width:100%;color:#9a824c;font-size:17px;font-weight:bold;letter-spacing:3px;margin:0 0 25px;text-align:center}
+#reader.focus-reading .lyrics,#reader:fullscreen .lyrics{width:100%;flex:1;min-height:0;max-height:100%;padding:20px 8px;margin:0;font-size:22px;line-height:2;display:flex;justify-content:center;align-items:center}
+#reader.focus-reading #focusControls,#reader:fullscreen #focusControls{display:flex}
+.stay-blessed{color:#9a762e;font-size:34px;font-weight:bold;letter-spacing:3px;text-align:center}
+@keyframes introFade{to{opacity:1}}
+@keyframes introRise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes readerReveal{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
 </head>
 <body>
 
-<main class="screen">
+<header>
+<img class="onevoice-logo" src="onevoice27.jpg" alt="ONEVOICE27 Mission for All">
+<div class="brand">Mwipa Home Hymnal</div>
+<div class="tagline" id="tagline">Sing praises. Share hope. Worship together as a family.</div>
+<div class="language">
+<button id="englishBtn" class="active" onclick="setLanguage('en')">English</button>
+<button id="swahiliBtn" onclick="setLanguage('sw')">Kiswahili</button>
+<button class="settings-button" onclick="toggleSettings()">⚙ Settings</button>
+</div>
+</header>
 
-    <header class="status">
-        <span id="time">9:41</span>
-        <span class="status-icons">● ● ● ▰</span>
-    </header>
+<main>
+<section id="settingsPanel">
+<h2>⚙ Hymn Settings</h2>
+<p class="settings-description">Select a hymn and language. Add or correct its title and lyrics. Edit individual verses or choruses.</p>
+<label for="editSong">Select hymn</label>
+<select id="editSong" onchange="loadEditor()"></select>
+<label for="editLanguage">Select language</label>
+<select id="editLanguage" onchange="loadEditor()"><option value="en">English</option><option value="sw">Kiswahili</option></select>
+<label for="editSongTitle">Song title in selected language</label>
+<input id="editSongTitle" placeholder="Enter song title">
+<label>Build or edit lyrics</label>
+<select id="sectionType"><option value="VERSE">Verse</option><option value="CHORUS">Chorus</option></select>
+<textarea id="sectionLyrics" placeholder="Enter lyrics for this verse or chorus..."></textarea>
+<div class="settings-actions">
+<button class="save-lyrics" id="sectionAddButton" onclick="addLyricsSection()">＋ Add Section</button>
+<button class="reset-lyrics" id="sectionCancelButton" onclick="clearLyricsSections()">Clear Sections</button>
+</div>
+<div id="lyricsSections"></div>
+<div class="settings-actions">
+<button class="save-lyrics" onclick="saveEditedLyrics()">Save title and lyrics</button>
+<button class="reset-lyrics" onclick="resetEditedLyrics()">Restore original lyrics</button>
+<button class="close-settings" onclick="toggleSettings()">Close settings</button>
+</div>
+<p id="settingsMessage"></p>
+<hr class="settings-divider">
+<h2>＋ Add a New Hymn</h2>
+<p class="settings-description">Enter the titles, then build the lyrics section by section. You can mix verses and choruses and add as many as you want.</p>
+<label for="newEnglishTitle">English song title</label>
+<input id="newEnglishTitle" placeholder="Enter English title">
+<label for="newSwahiliTitle">Kiswahili song title</label>
+<input id="newSwahiliTitle" placeholder="Enter Kiswahili title">
+<label>Language for new lyrics</label>
+<select id="newLanguage"><option value="en">English</option><option value="sw">Kiswahili</option></select>
+<label>Section category</label>
+<select id="newSectionType"><option value="VERSE">Verse</option><option value="CHORUS">Chorus</option></select>
+<label>Section lyrics</label>
+<textarea id="newSectionLyrics" placeholder="Enter lyrics for this verse or chorus..."></textarea>
+<div class="settings-actions">
+<button class="save-lyrics" onclick="addNewSongSection()">＋ Add Section</button>
+<button class="reset-lyrics" onclick="clearNewSongSections()">Clear Sections</button>
+</div>
+<div id="newSectionsDisplay"></div>
+<div class="settings-actions"><button class="save-lyrics" onclick="addNewHymn()">＋ Save New Hymn</button></div>
+<p id="newHymnMessage"></p>
+<hr class="settings-divider">
+<div class="section-card">
+<strong id="exportHeading">Copy Updated App Code</strong>
+<p id="exportDescription">Copy your updated hymnal code, including saved titles, lyrics and new hymns. Paste it into Acode to replace your app file.</p>
+<button class="save-lyrics" onclick="exportUpdatedApp()" id="exportButton">Copy Updated App Code</button>
+</div>
+</section>
 
-    <section class="welcome">
-        <p id="date">Friday, December 18</p>
-        <h1 id="clock">9:41</h1>
-    </section>
-
-    <section class="widgets">
-
-        <div class="widget calendar">
-            <div class="widget-top">
-                <span>CALENDAR</span>
-                <span>📅</span>
-            </div>
-            <h2 id="day-number">18</h2>
-            <p id="calendar-day">Friday</p>
-            <p class="event">No events today</p>
-        </div>
-
-        <div class="widget weather">
-            <div class="widget-top">
-                <span>WEATHER</span>
-                <span>☀️</span>
-            </div>
-            <h2>☀️</h2>
-            <p class="temperature">Sunny</p>
-            <p class="location">Dar es Salaam</p>
-        </div>
-
-    </section>
-
-    <section class="apps">
-
-        <button class="app" onclick="openApp('phone')">
-            <span class="app-icon phone">☎</span>
-            <span>Phone</span>
-        </button>
-
-        <button class="app" onclick="openApp('messages')">
-            <span class="app-icon messages">●</span>
-            <span>Messages</span>
-        </button>
-
-        <button class="app" onclick="openApp('browser')">
-            <span class="app-icon browser">🧭</span>
-            <span>Safari</span>
-        </button>
-
-        <button class="app" onclick="openApp('photos')">
-            <span class="app-icon photos">🌸</span>
-            <span>Photos</span>
-        </button>
-
-        <button class="app" onclick="openApp('camera')">
-            <span class="app-icon camera">📷</span>
-            <span>Camera</span>
-        </button>
-
-        <button class="app" onclick="openApp('settings')">
-            <span class="app-icon settings">⚙</span>
-            <span>Settings</span>
-        </button>
-
-        <button class="app" onclick="openApp('whatsapp')">
-            <span class="app-icon whatsapp">◉</span>
-            <span>WhatsApp</span>
-        </button>
-
-        <button class="app" onclick="openApp('instagram')">
-            <span class="app-icon instagram">◎</span>
-            <span>Instagram</span>
-        </button>
-
-    </section>
-
-    <footer class="dock">
-
-        <button onclick="openApp('phone')">
-            <span class="dock-icon phone">☎</span>
-        </button>
-
-        <button onclick="openApp('messages')">
-            <span class="dock-icon messages">●</span>
-        </button>
-
-        <button onclick="openApp('browser')">
-            <span class="dock-icon browser">🧭</span>
-        </button>
-
-        <button onclick="openApp('camera')">
-            <span class="dock-icon camera">📷</span>
-        </button>
-
-    </footer>
-
-    <div class="home-indicator"></div>
-
+<input class="search" id="searchInput" type="search" placeholder="Search hymns..." oninput="render()">
+<div class="tabs">
+<button id="homeTab" class="active" onclick="tab('home')">Home</button>
+<button id="favTab" onclick="tab('favourites')">♥ Favourites</button>
+</div>
+<h2 class="section-title" id="sectionTitle">Hymns</h2>
+<div id="hymnList"></div>
 </main>
 
-<!-- IPHONE STYLE CONTROL CENTER -->
-<div id="control-center" class="control-center">
+<footer>Mwipa Home Hymnal · Sing praises together</footer>
 
-    <div class="cc-header">
-        <h2>Control Center</h2>
-        <button onclick="closeControlCenter()">✕</button>
-    </div>
-
-    <div class="cc-grid">
-
-        <button onclick="openApp('wifi')">
-            <span>📶</span>
-            Wi-Fi
-        </button>
-
-        <button onclick="openApp('bluetooth')">
-            <span>ᛒ</span>
-            Bluetooth
-        </button>
-
-        <button onclick="openApp('airplane')">
-            <span>✈️</span>
-            Airplane
-        </button>
-
-        <button onclick="openApp('battery')">
-            <span>🔋</span>
-            Battery
-        </button>
-
-        <button onclick="openApp('display')">
-            <span>☀️</span>
-            Display
-        </button>
-
-        <button onclick="openApp('sound')">
-            <span>🔊</span>
-            Sound
-        </button>
-
-    </div>
-
-    <div class="cc-slider">
-        <label>Brightness</label>
-        <input type="range" min="0" max="100" value="75">
-    </div>
-
-    <div class="cc-slider">
-        <label>Volume</label>
-        <input type="range" min="0" max="100" value="60">
-    </div>
-
-    <p class="cc-note">
-        Tap controls to open Android settings.
-    </p>
-
-    <div class="cc-home-indicator"></div>
-
+<div id="songIntro">
+<div class="intro-content">
+<div class="intro-label">Mwipa Home Hymnal</div>
+<div class="intro-number" id="introNumber">001</div>
+<div class="intro-line"></div>
+<div class="intro-title" id="introTitle"></div>
+<div class="intro-subtitle" id="introSubtitle"></div>
+</div>
 </div>
 
-<script src="script.js"></script>
+<div id="reader">
+<div class="reader-header">
+<div class="reader-top">
+<button class="back-button" onclick="closeHymn()">← Back</button>
+<button class="screen-button" onclick="toggleFullscreen()" id="screenBtn">⛶ Full screen</button>
+</div>
+<div class="reader-number" id="readerNumber"></div>
+<div class="reader-title" id="readerTitle"></div>
+<div class="reader-subtitle" id="readerSubtitle"></div>
+</div>
+<div class="reader-body">
+<div class="page-label" id="pageLabel"></div>
+<div class="lyrics" id="lyrics" onclick="advancePage()"></div>
+<div class="page-progress" id="pageProgress"></div>
+<div class="tap-hint" id="tapHint"></div>
+<div class="reader-actions" id="pageActions">
+<button onclick="previousPage()">← Previous</button>
+<button onclick="advancePage()">Next →</button>
+</div>
+<div class="reader-actions">
+<button class="mode-button" onclick="toggleWholeSong()" id="wholeSongBtn">Show whole song</button>
+</div>
+<div class="reader-actions" id="hymnActions">
+<button onclick="previousHymn()">← Previous hymn</button>
+<button onclick="nextHymn()">Next hymn →</button>
+</div>
+<div class="reader-actions">
+<button onclick="toggleFavourite(currentId)" id="readerFavButton">♡ Favourite</button>
+</div>
+</div>
+<div id="focusControls">
+<button onclick="previousPage()" aria-label="Previous verse">‹</button>
+<button onclick="advancePage()" aria-label="Next verse">›</button>
+<button class="exit-focus" onclick="leaveFocusMode(event)">✕ Exit Fullscreen</button>
+</div>
+</div>
 
 <script>
-const controlCenter = document.getElementById("control-center");
+const unavailable={label:"LYRICS UNAVAILABLE",text:"Lyrics unavailable"};
+const hymns=[
+{id:1,number:"001",en:"Sun of My Soul",sw:"Jua la Rohoni Mwangu",enPages:[unavailable],swPages:[
+{label:"BETI 1",text:"Jua la rohoni mwangu, mpendwa Mwokozi wangu\nUsiku gizani hapana, ukiwa karibu Bwana."},
+{label:"BETI 2",text:"Nikipata usingizi, nijaze fikara hizi;\nNi tamu sana, nilale pendoni mwako milele."},
+{label:"BETI 3",text:"Kaa nami, ewe Bwana, usiku kama mchana;\nNisitiri mbali nawe, ni uhai kuwa nawe."},
+{label:"BETI 4",text:"Kama mtoto mnyonge ameshawishwa atange,\nKukute Ewe Bwana, ujirudishie tena."},
+{label:"BETI 5",text:"Wagoniwa wape amani, wanenemshe maskini;\nWaliao, Mliwaze, wape wote unginzi."},
+{label:"BETI 6",text:"Asubuhi utakapoa, tukarabie tulipo;\nTwingapo duniani tuwe mwako mkononi."}]},
+{id:2,number:"002",en:"Awake, My Soul",sw:"Roho Yangu Amka Sasa",enPages:[unavailable],swPages:[
+{label:"BETI 1",text:"Roho yangu amka sasa, mara jifurahie;\nShindano ni lake Bwana, zawadi ni taji."},
+{label:"BETI 2",text:"Sauti ni yake Mungu inayokuita;\nNaiyo aliyekirimu taji ya uzima."},
+{label:"BETI 3",text:"Mashahidi ndio wengi wanaokuonani;\nYa nyuma usilikiri bali mwendo kazi."},
+{label:"BETI 4",text:"Bwana umetunazisha katika shindano;\nKwa vile tunaposhinda ushindi ni wako."}]},
+{id:3,number:"003",en:"New Every Morning",sw:"Mapya Ni Mapenzi",enPages:[unavailable],swPages:[
+{label:"BETI 1",text:"Mapya ni mapenzi hayo, Asubuhi tuonayo;\nSaa za giza hulindwa, kwa uzima kuamka."},
+{label:"BETI 2",text:"Kila siku, mapya, pia, rehema, wema, na afya;\nWolovu, na msamaha, mawazo mema, furaha."},
+{label:"BETI 3",text:"Tukijitahidi leo na mwendo utupasao,\nMungu atatueleza Yatupompendeza."},
+{label:"BETI 4",text:"Mambo yetu ya dunia Bwana atayang'aria;\nMatata atagueza yawe kwehu ya baraka."},
+{label:"BETI 5",text:"Yalipo madogo, haya Bwana tukimfanya,\nYatosha: tutafidi Huvuta kwake zaidi."},
+{label:"BETI 6",text:"Ewe Bwana, siku zote, Tusaidie kwa yote;\nMwendo wetu wote viwyo, Uwe kama tuombavyo."}]},
+{id:4,number:"004",en:"Lord, in the Morning",sw:"Asubuhi",enPages:[
+{label:"VERSE 1",text:"Lord, in the morning Thou shalt hear\nMy voice ascending high;\nTo Thee will I direct my prayer,\nTo Thee lift up mine eye."},
+{label:"VERSE 2",text:"Up to the hills where Christ is gone\nTo plead for all His saints,\nPresenting at His Father's throne\nOur songs and our complaints."},
+{label:"VERSE 3",text:"O may Thy Spirit guide my feet\nIn ways of righteousness;\nMake every path of duty straight\nAnd plain before my face."},
+{label:"VERSE 4",text:"The men that love and fear Thy name\nShall see their hopes fulfilled;\nThe mighty God will compass them\nWith favor as a shield."}],swPages:[
+{label:"BETI 1",text:"Bwana asubuhi kicha nitakuinua;\nSauti yangu kuinomba, nipate baraka."},
+{label:"BETI 2",text:"Nakuomba roho yako uniongoze nayo;\nNitanjye yanipapasayo, na mapenzi yako."},
+{label:"BETI 3",text:"Wanaokutegemea, U Mlinzi wao;\nMatumaini wanayo, utayatimiza."},
+{label:"BETI 4",text:"Na kwa wingi vya fadhili, Nyumbani mwako juu;\nNitangia na wimbo, Pale kusujudu."}]},
+{id:5,number:"005",en:"Abide with Me",sw:"Kaa Nami",enPages:[
+{label:"VERSE 1",text:"Abide with me; fast falls the eventide;\nThe darkness deepens; Lord, with me abide!\nWhen other helpers fail and comforts flee,\nHelp of the helpless, O abide with me."},
+{label:"VERSE 2",text:"Swift to its close ebbs out life's little day;\nEarth's joys grow dim; its glories pass away;\nChange and decay in all around I see;\nO Thou who changest not, abide with me."},
+{label:"VERSE 3",text:"I need Thy presence every passing hour.\nWhat but Thy grace can foil the tempter's power?\nWho, like Thyself, my guide and stay can be?\nThrough cloud and sunshine, Lord, abide with me."},
+{label:"VERSE 4",text:"I fear no foe, with Thee at hand to bless;\nIlls have no weight, and tears no bitterness.\nWhere is death's sting? Where, grave, thy victory?\nI triumph still, if Thou abide with me."}],swPages:[
+{label:"BETI 1",text:"Kaa nami, Bwana, jioni yafika;\nGiza linazidi, Bwana kaa nami.\nWasaidizi wakikosa na faraja zikiondoka,\nMsaada wa wasiojiweza, Ee kaa nami."},
+{label:"BETI 2",text:"Siku hii ya maisha inakaribia mwisho;\nFuraha za dunia hupita na kufifia.\nMabadiliko na uharibifu naviona;\nWewe usiyebadilika, kaa nami."},unavailable,unavailable]},
+{id:6,number:"006",en:"I Am Thine, O Lord",sw:"Ni Wako Bwana",enPages:[unavailable],swPages:[
+{label:"BETI 1",text:"Ni wako, Bwana, ninasikia Unaponena nami;\nLakini, kweli, nataka kwako nizidi kusongea."},
+{label:"KIITIKIO",text:"Bwana vuta, vuta, nije nisong ee\nSana kwako mtini.\nBwana vuta, vuta, nije nisong ee\nPa damu ya thamani."},
+{label:"BETI 2",text:"Niweke sasa nikatumike kwa nguvu za neema;\nUyapendayo nami nipende nizidi kuw adama."},
+{label:"BETI 3",text:"Nina furaha tele kila saa Nizungumzapo nawe;\nNinanena kama kwa rafiki Nikipiga magoti."}]},
+{id:7,number:"007",en:"I Trust in God",sw:"Bwana Anilinda",enPages:[
+{label:"VERSE 1",text:"I trust in God wherever I may be,\nUpon the land or on the stormy sea;\nFor come what may, from day to day,\nMy heavenly Father watches over me."},
+{label:"REFRAIN",text:"I trust in God, I know He cares for me,\nOn mountain bleak or on the stormy sea.\nThough billows roll, He keeps my soul,\nMy heavenly Father watches over me."},
+{label:"VERSE 2",text:"He makes the rose an object of His care,\nHe guides the eagle through the pathless air;\nAnd surely He remembers me,\nMy heavenly Father watches over me."},
+{label:"VERSE 3",text:"I trust in God, for in the lion's den,\nOn battlefield, or in the prison pen,\nThrough praise or blame, through flood or flame,\nMy heavenly Father watches over me."},
+{label:"VERSE 4",text:"The valley may be dark, the shadows deep,\nBut oh, the Shepherd guards His lonely sheep;\nAnd through the gloom, He'll lead me home,\nMy heavenly Father watches over me."}],swPages:[
+{label:"BETI 1",text:"Baba anilinda, namtumaini;\nHumo barani na baharini,\nYeye wa mbinguni anilinda.\nBaba wa mbinguni anilinda."},
+{label:"KIITIKIO",text:"Namwamini, Mungu anitunza;\nMiminani na baharini;\nMoyo wangu anilinda.\nBaba wa mbinguni anilinda."},
+{label:"BETI 2",text:"La waridi alitawirisha,\nNa ndege angani;\nNami kwake anilinda,\nBaba wa mbinguni anilinda."},
+{label:"BETI 3",text:"Tunduni mwa simba namwamini,\nKwenye vita ama gerezani;\nMotoni na furioni,\nBaba wa mbinguni anilinda."}]},
+{id:8,number:"008",en:"What a Friend We Have in Jesus",sw:"Yesu Kwetu Ni Rafiki",enPages:[
+{label:"VERSE 1",text:"What a friend we have in Jesus,\nAll our sins and griefs to bear!\nWhat a privilege to carry\nEverything to God in prayer!"},unavailable],swPages:[
+{label:"BETI 1",text:"Yesu kwetu ni rafiki, twawahitaji laja pia;\nTukiondoka kwa Babaye, tunahitaji asikie.\nKakini twajisosa, twajitwika vibaya;\nKama tulivyombwa Mungu, tuna alisikie."},
+{label:"BETI 2",text:"Una dhambi na maono? Unamasalaka pia?\nHajui kila taabu zako, Mkombozi wako asikie.\nHujua dhahiri mahali askika."},
+{label:"BETI 3",text:"Ujapokuwa na msongo, huwezi kuvumilia;\nHata usikundumua, wapendao dunia;\nHinkwambatia mikononi, dua atasikia."}]},
+{id:9,number:"009",en:"All to Jesus I Surrender",sw:"Yote Namtolea Yesu",enPages:[
+{label:"VERSE 1",text:"All to Jesus I surrender;\nAll to Him I freely give;\nI will ever love and trust Him,\nIn His presence daily live."},
+{label:"CHORUS",text:"I surrender all, I surrender all;\nAll to Thee, my blessed Savior,\nI surrender all."},
+{label:"VERSE 2",text:"All to Jesus I surrender;\nHumbly at His feet I bow;\nWorldly pleasures all forsaken;\nTake me, Jesus, take me now."},
+{label:"VERSE 3",text:"All to Jesus I surrender;\nMake me, Savior, wholly Thine;\nFill me with Thy love and power;\nTruly know that Thou art mine."},
+{label:"VERSE 4",text:"All to Jesus I surrender;\nNow I feel the sacred flame.\nO the joy of full salvation!\nGlory, glory, to His name!"}],swPages:[
+{label:"BETI 1",text:"Yote namtolea Yesu, moyo wangu ni wake;\nNinawavta na upendo, kwa hivyo, najitoa."},
+{label:"BETI 2",text:"Yote namtolea Yesu, namuinama pake;\nNimeacha na anasa, kwake Yesu najitoa."},
+{label:"BETI 3",text:"Yote namtolea Yesu, ninazidi kumpenda;\nNipe Roho yako, Bwana, anitinde daima."},
+{label:"BETI 4",text:"Yote namtolea Yesu, nami naona sasa;\nFuraha ya wokovu, nasifu jina lake."}]},
+{id:10,number:"010",en:"Sitting at the Feet of Jesus",sw:"Miguuni Pako Yesu",enPages:[
+{label:"VERSE 1",text:"Sitting at the feet of Jesus,\nO what words I hear Him say!\nHappy place so near, so precious!\nMay it find me there each day."},
+{label:"VERSE 2",text:"Sitting at the feet of Jesus,\nWhere can mortal be more blest?\nThere I lay my sins and sorrows,\nAnd, when weary, find sweet rest."},
+{label:"VERSE 3",text:"Bless me, O my Savior, bless me,\nAs I'm waiting at Thy feet;\nO look down in love upon me,\nLet me see Thy face so sweet."}],swPages:[
+{label:"BETI 1",text:"Miguuni pake Yesu,\nPahali palipo heri;\nMiguuni pake Yesu,\nNa sitaki kwake kwangu."},
+{label:"BETI 2",text:"Miguuni pake Yesu,\nPa kuweka dhambi zangu;\nMiguuni pake Yesu,\nKwake napewa neema."},
+{label:"BETI 3",text:"Utabariki Mwokozi,\nUnisame, kwa upendo;\nNipe Bwana nia yake,\nNimekaa na Mwokozi."}]},
+{id:11,number:"011",en:"Great Is Thy Faithfulness",sw:"Wewe u Mwaminifu",enPages:[
+{label:"VERSE 1",text:"Great is Thy faithfulness, O God my Father;\nThere is no shadow of turning with Thee.\nThou changest not, Thy compassions, they fail not;\nAs Thou hast been Thou forever wilt be."},
+{label:"REFRAIN",text:"Great is Thy faithfulness!\nGreat is Thy faithfulness!\nMorning by morning new mercies I see;\nAll I have needed Thy hand hath provided;\nGreat is Thy faithfulness, Lord, unto me!"}],swPages:[
+{label:"BETI 1",text:"Wewe u Mwaminifu Baba Yangu, Hakuna kizuizi chochote\nHugueuki na hukosi huruma, tabia yako hata milele"},
+{label:"KIITIKIO",text:"We u mwaminifu, We u mwaminifu kila siku naona rehema\nChochote nitakacho unanipa, We u Mwaminifu kwangu Bwana."},
+{label:"BETI 2",text:"Wakati wa kiangazi na mvua Jua, Mwezi, Nyota vyatangaza\nPamoja na uumbaji tutangaze fadhili zako na upendo"},
+{label:"BETI 3",text:"Samaha la dhambi pia amani, Uwepo wako wafurahisha;\nNguvu za leo tumaini zuri la kesho, mibaraka zote nimepata."}]},
+{id:12,number:"012",en:"Amazing Grace",sw:"Katika Neema ya Yesu",enPages:[
+{label:"VERSE 1",text:"Amazing grace, how sweet the sound,\nThat saved a soul like me.\nI once was lost, but now am found,\nWas blind, but now I see."}],swPages:[
+{label:"BETI 1",text:"Katika neema ya Yesu,\nNimeokolewa,\nNilipotea dhambini,\nNilikuwa kipofu rohoni."},
+{label:"BETI 2",text:"Bali neema ya Yesu\nYanit osha sana\nIlinifungua macho yangu,\nIk anifungua."},
+{label:"BETI 3",text:"Nilikuwa mwenye hofu\nNilifungwa nazo\nNimefunguliwa sasa\nKwa neema ya Yesu."},
+{label:"BETI 4",text:"Nitamsifu Bwana wangu\nMaishani mwote,\nKwani nina ushirika\nMsalabani mwake."},
+{label:"BETI 5",text:"Tutakapofika wote\nMbinguni kwa Mungu\nTutashukuru neema\nYa Yesu milele."}]},
+{id:13,number:"013",en:"Come, Thou Fount of Every Blessing",sw:"Lyrics unavailable",enPages:[
+{label:"VERSE 1",text:"Come, Thou Fount of every blessing,\nTune my heart to sing Thy grace;\nStreams of mercy, never ceasing,\nCall for songs of loudest praise."},
+{label:"VERSE 2",text:"Here I raise mine Ebenezer;\nHither by Thy help I've come;\nAnd I hope, by Thy good pleasure,\nSafely to arrive at home."},
+{label:"VERSE 3",text:"Jesus sought me when a stranger,\nWandering from the fold of God;\nHe, to rescue me from danger,\nInterposed His precious blood."},
+{label:"VERSE 4",text:"O to grace how great a debtor\nDaily I'm constrained to be!\nLet Thy goodness, like a fetter,\nBind my wandering heart to Thee."}],swPages:[unavailable]},
+{id:14,number:"014",en:"Draw Me Nearer",sw:"Lyrics unavailable",enPages:[
+{label:"VERSE 1",text:"I am Thine, O Lord, I have heard Thy voice,\nAnd it told Thy love to me;\nBut I long to rise in the arms of faith\nAnd be closer drawn to Thee."},
+{label:"CHORUS",text:"Draw me nearer, nearer, blessed Lord,\nTo the cross where Thou hast died;\nDraw me nearer, nearer, nearer, blessed Lord,\nTo Thy precious, bleeding side."},
+{label:"VERSE 2",text:"Consecrate me now to Thy service, Lord,\nBy the power of grace divine;\nLet my soul look up with a steadfast hope,\nAnd my will be lost in Thine."},
+{label:"VERSE 3",text:"O the pure delight of a single hour\nThat before Thy throne I spend,\nWhen I kneel in prayer, and with Thee, my God,\nI commune as friend with friend!"}],swPages:[unavailable]},
+{id:15,number:"015",en:"Faith Is the Victory",sw:"Lyrics unavailable",enPages:[
+{label:"VERSE 1",text:"Awake, my soul, stretch every nerve,\nAnd press with vigor on;\nA heavenly race demands thy zeal,\nAnd an immortal crown."},
+{label:"VERSE 2",text:"'Tis God's all-animating voice\nThat calls thee from on high;\n'Tis He whose hand presents the prize\nTo thine aspiring eye."},
+{label:"VERSE 3",text:"A cloud of witnesses around\nHold thee in full survey;\nForget the steps already trod,\nAnd onward urge thy way."},
+{label:"VERSE 4",text:"Blest Savior, introduced by Thee,\nOur race have we begun;\nAnd, crowned with victory, at Thy feet\nWe'll lay our trophies down."}],swPages:[unavailable]}
+];
 
-let startX = 0;
-let startY = 0;
+let language="en",currentId=null,currentTab="home",currentPage=0,openingTimer=null,pageChanging=false,wholeSongMode=false,focusReading=false,favourites=[],editedSections=[],newSongSections={en:[],sw:[]},editingSectionIndex=-1;
 
-function openControlCenter() {
-    controlCenter.classList.add("visible");
+const readStore=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key)||JSON.stringify(fallback))}catch(e){return fallback}};
+const unavailablePages=()=>[{label:"LYRICS UNAVAILABLE",text:"Lyrics unavailable"}];
+function escapeHTML(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function originalPages(h,lang=language){return lang==="en"?h.enPages:h.swPages}
+function currentPages(h,lang=language){const edits=readStore("mwipaLyrics",{});return edits[h.id+"_"+lang]||originalPages(h,lang)}
+function getTitle(h){return language==="en"?h.en:h.sw}
+function getSubtitle(h){return language==="en"?h.sw:h.en}
+
+function loadCustomHymns(){
+ const saved=readStore("mwipaCustomHymns",[]);
+ if(Array.isArray(saved))saved.forEach(s=>{if(s&&s.id&&!hymns.some(h=>h.id===s.id))hymns.push(s)});
+ const titles=readStore("mwipaSongTitles",{});
+ hymns.forEach(h=>{if(titles[h.id+"_en"])h.en=titles[h.id+"_en"];if(titles[h.id+"_sw"])h.sw=titles[h.id+"_sw"]});
+ favourites=readStore("mwipaFav",[]);
+ if(!Array.isArray(favourites))favourites=[];
 }
 
-function closeControlCenter() {
-    controlCenter.classList.remove("visible");
+const translations={
+ en:{
+  settings:"⚙ Hymn Settings",description:"Select a hymn and language. Add or correct its title and lyrics. Edit individual verses or choruses.",
+  selectHymn:"Select hymn",selectLanguage:"Select language",songTitle:"Song title in selected language",
+  build:"Build or edit lyrics",verse:"Verse",chorus:"Chorus",add:"＋ Add Section",
+  saveSection:"Save Edited Section",cancel:"Cancel Editing",clear:"Clear Sections",
+  saveLyrics:"Save title and lyrics",restore:"Restore original lyrics",close:"Close settings",
+  newHymn:"＋ Add a New Hymn",newDescription:"Enter the titles, then build the lyrics section by section.",
+  englishTitle:"English song title",swahiliTitle:"Kiswahili song title",newLanguage:"Language for new lyrics",
+  category:"Section category",sectionLyrics:"Section lyrics",saveNew:"＋ Save New Hymn",
+  home:"Home",favourites:"♥ Favourites",hymns:"Hymns",myFavourites:"My Favourites",
+  search:"Search hymns...",tagline:"Sing praises. Share hope. Worship together as a family.",
+  export:"Copy Updated App Code",exportNote:"Copy your updated hymnal code, including saved titles, lyrics and new hymns. Paste it into Acode to replace your app file.",
+  edit:"Edit section",remove:"Remove section",back:"← Back",fullscreen:"⛶ Full screen",
+  previous:"← Previous",next:"Next →",previousHymn:"← Previous hymn",nextHymn:"Next hymn →",
+  whole:"Show whole song",favourite:"♡ Add to Favourites",unavailable:"Lyrics unavailable",
+  empty:"No hymns found.",added:"Section added. Add another section or save your changes.",
+  edited:"Section edited. Save title and lyrics to keep the changes."
+ },
+ sw:{
+  settings:"⚙ Mipangilio ya Nyimbo",description:"Chagua wimbo na lugha. Ongeza au sahihisha kichwa na maneno. Hariri kila beti au kiitikio.",
+  selectHymn:"Chagua wimbo",selectLanguage:"Chagua lugha",songTitle:"Kichwa cha wimbo katika lugha iliyochaguliwa",
+  build:"Tengeneza au hariri maneno",verse:"Beti",chorus:"Kiitikio",add:"＋ Ongeza Sehemu",
+  saveSection:"Hifadhi Sehemu Iliyohaririwa",cancel:"Ghairi Uhariri",clear:"Futa Sehemu",
+  saveLyrics:"Hifadhi kichwa na maneno",restore:"Rejesha maneno ya awali",close:"Funga mipangilio",
+  newHymn:"＋ Ongeza Wimbo Mpya",newDescription:"Weka vichwa vya wimbo, kisha ongeza maneno sehemu kwa sehemu.",
+  englishTitle:"Kichwa cha wimbo kwa Kiingereza",swahiliTitle:"Kichwa cha wimbo kwa Kiswahili",
+  newLanguage:"Lugha ya maneno mapya",category:"Aina ya sehemu",sectionLyrics:"Maneno ya sehemu",
+  saveNew:"＋ Hifadhi Wimbo Mpya",home:"Nyumbani",favourites:"♥ Nyimbo Pendwa",
+  hymns:"Nyimbo",myFavourites:"Nyimbo Zangu Pendwa",search:"Tafuta nyimbo...",
+  tagline:"Imbeni sifa. Shiriki tumaini. Mwabuduni pamoja kama familia.",
+  export:"Nakili Msimbo wa Programu",exportNote:"Nakili msimbo wa hymnal iliyosasishwa, kisha ubandike katika Acode.",
+  edit:"Hariri sehemu",remove:"Ondoa sehemu",back:"← Rudi",fullscreen:"⛶ Skrini nzima",
+  previous:"← Iliyopita",next:"Ifuatayo →",previousHymn:"← Wimbo uliopita",
+  nextHymn:"Wimbo unaofuata →",whole:"Onyesha wimbo wote",
+  favourite:"♡ Ongeza kwenye Pendwa",unavailable:"Maneno ya wimbo hayapatikani",
+  empty:"Hakuna nyimbo zilizopatikana.",added:"Sehemu imeongezwa. Ongeza nyingine au hifadhi mabadiliko.",
+  edited:"Sehemu imehaririwa. Hifadhi kichwa na maneno ili kuhifadhi mabadiliko."
+ }
+};
+
+function applyLanguage(){
+ const t=translations[language];
+ tagline.textContent=t.tagline;
+ searchInput.placeholder=t.search;
+ const panel=settingsPanel;
+ const headings=panel.querySelectorAll("h2");
+ headings[0].textContent=t.settings;
+ headings[1].textContent=t.newHymn;
+ const descriptions=panel.querySelectorAll(".settings-description");
+ descriptions[0].textContent=t.description;
+ descriptions[1].textContent=t.newDescription;
+ const labels=panel.querySelectorAll("label");
+ const labelTexts=[t.selectHymn,t.selectLanguage,t.songTitle,t.build,t.englishTitle,t.swahiliTitle,t.newLanguage,t.category,t.sectionLyrics];
+ labels.forEach((el,i)=>{if(labelTexts[i])el.textContent=labelTexts[i]});
+ sectionType.options[0].text=t.verse;sectionType.options[1].text=t.chorus;
+ newSectionType.options[0].text=t.verse;newSectionType.options[1].text=t.chorus;
+ document.querySelectorAll("#settingsPanel button").forEach(b=>{
+  if(b.id==="sectionAddButton")b.textContent=editingSectionIndex>=0?t.saveSection:t.add;
+  if(b.id==="sectionCancelButton")b.textContent=editingSectionIndex>=0?t.cancel:t.clear;
+  if(b.getAttribute("onclick")==="saveEditedLyrics()")b.textContent=t.saveLyrics;
+  if(b.getAttribute("onclick")==="resetEditedLyrics()")b.textContent=t.restore;
+  if(b.getAttribute("onclick")==="toggleSettings()")b.textContent=t.close;
+  if(b.getAttribute("onclick")==="addNewHymn()")b.textContent=t.saveNew;
+  if(b.getAttribute("onclick")==="exportUpdatedApp()")b.textContent=t.export;
+ });
+ homeTab.textContent=t.home;favTab.textContent=t.favourites;
+ sectionTitle.textContent=currentTab==="home"?t.hymns:t.myFavourites;
+ exportHeading.textContent=t.export;exportDescription.textContent=t.exportNote;
+ exportButton.textContent=t.export;
+ document.querySelector("footer").textContent="Mwipa Home Hymnal · "+(language==="en"?"Sing praises together":"Imbeni sifa pamoja");
+ document.querySelector(".intro-label").textContent="Mwipa Home Hymnal";
+ if(currentId!==null&&reader.style.display!=="none")showReaderContent();
 }
 
-document.addEventListener("touchstart", function(event) {
-    startX = event.touches[0].clientX;
-    startY = event.touches[0].clientY;
-}, { passive: true });
+function setLanguage(lang){
+ language=lang;
+ englishBtn.classList.toggle("active",lang==="en");
+ swahiliBtn.classList.toggle("active",lang==="sw");
+ applyLanguage();render();
+}
 
-document.addEventListener("touchend", function(event) {
-    const endX = event.changedTouches[0].clientX;
-    const endY = event.changedTouches[0].clientY;
+function tab(name){
+ currentTab=name;
+ homeTab.classList.toggle("active",name==="home");
+ favTab.classList.toggle("active",name==="favourites");
+ sectionTitle.textContent=name==="home"?translations[language].hymns:translations[language].myFavourites;
+ render();
+}
 
-    const diffY = endY - startY;
-    const diffX = endX - startX;
+function render(){
+ const search=searchInput.value.toLowerCase().trim();
+ const items=hymns.filter(h=>(h.en.toLowerCase().includes(search)||h.sw.toLowerCase().includes(search)||h.number.includes(search))&&(currentTab==="home"||favourites.includes(h.id)));
+ hymnList.innerHTML=items.length?items.map(h=>`<div class="hymn" onclick="openHymn(${h.id})"><div class="hymn-number">${escapeHTML(h.number)}</div><div class="hymn-info"><div class="hymn-title">${escapeHTML(getTitle(h))}</div><div class="hymn-subtitle">${escapeHTML(getSubtitle(h))}</div></div><div class="heart" onclick="event.stopPropagation();toggleFavourite(${h.id})">${favourites.includes(h.id)?"♥":"♡"}</div><div class="arrow">›</div></div>`).join(""):`<div class="empty">${translations[language].empty}</div>`;
+}
 
-    if (
-        !controlCenter.classList.contains("visible") &&
-        startY < 70 &&
-        startX > window.innerWidth * 0.65 &&
-        diffY > 65 &&
-        Math.abs(diffX) < 100
-    ) {
-        openControlCenter();
-    }
+function openHymn(id){
+ clearTimeout(openingTimer);
+ const h=hymns.find(x=>x.id===id);if(!h)return;
+ currentId=id;currentPage=0;wholeSongMode=false;focusReading=false;pageChanging=false;
+ reader.classList.remove("visible","focus-reading");reader.style.display="none";
+ introNumber.textContent=h.number;introTitle.textContent=getTitle(h);introSubtitle.textContent=getSubtitle(h);
+ songIntro.classList.remove("show");songIntro.style.display="flex";void songIntro.offsetWidth;songIntro.classList.add("show");
+ openingTimer=setTimeout(()=>{
+  songIntro.style.display="none";songIntro.classList.remove("show");
+  showReaderContent();reader.style.display="block";reader.classList.remove("visible");void reader.offsetWidth;reader.classList.add("visible");
+ },2600);
+}
 
-    if (
-        controlCenter.classList.contains("visible") &&
-        diffY < -65
-    ) {
-        closeControlCenter();
-    }
-}, { passive: true });
+function fullscreenPages(h){
+ const pages=currentPages(h);
+ const isChorus=p=>/CHORUS|REFRAIN|KIITIKIO/i.test(p.label||"");
+ const choruses=pages.filter(isChorus),verses=pages.filter(p=>!isChorus(p));
+ let sequence=[];
+ if(choruses.length&&verses.some(p=>/VERSE|BETI/i.test(p.label||""))){
+  verses.forEach(v=>{sequence.push(v);if(/VERSE|BETI/i.test(v.label||""))choruses.forEach(c=>sequence.push(c))});
+ }else sequence=pages.slice();
+ sequence.push({label:"",text:language==="en"?"STAY BLESSED":"UBARIKIWE",ending:true});
+ return sequence;
+}
+
+function showReaderContent(){
+ const h=hymns.find(x=>x.id===currentId);if(!h)return;
+ const pages=focusReading?fullscreenPages(h):currentPages(h);
+ currentPage=Math.max(0,Math.min(currentPage,pages.length-1));
+ const page=pages[currentPage]||unavailable,t=translations[language];
+ readerNumber.textContent=(language==="en"?"HYMN ":"WIMBO ")+h.number;
+ readerTitle.textContent=getTitle(h);readerSubtitle.textContent=getSubtitle(h);
+ wholeSongBtn.textContent=wholeSongMode?(language==="en"?"Show verse pages":"Onyesha kurasa za beti"):t.whole;
+ if(focusReading&&page.ending){
+  pageLabel.textContent="";lyrics.className="lyrics";
+  lyrics.innerHTML='<div class="stay-blessed">'+(language==="en"?"STAY BLESSED":"UBARIKIWE")+'</div>';
+  pageProgress.innerHTML="";tapHint.textContent="";pageActions.style.display="none";hymnActions.style.display="none";
+ }else if(wholeSongMode&&!focusReading){
+  pageLabel.textContent=language==="en"?"WHOLE HYMN":"WIMBO WOTE";
+  lyrics.className="all-song";
+  lyrics.innerHTML=pages.map(p=>`<div class="verse-heading">${escapeHTML(p.label||"")}</div><div>${escapeHTML(p.text||"")}</div>`).join("");
+  pageProgress.innerHTML="";tapHint.textContent="";pageActions.style.display="none";hymnActions.style.display="flex";
+ }else{
+  lyrics.className="lyrics";pageLabel.textContent=page.label||"LYRICS UNAVAILABLE";
+  lyrics.innerHTML=page.text==="Lyrics unavailable"?'<div class="unavailable">'+t.unavailable+'</div>':escapeHTML(page.text||t.unavailable);
+  pageProgress.innerHTML=pages.map((p,i)=>`<div class="page-dot ${i===currentPage?"active":""}"></div>`).join("");
+  tapHint.textContent=language==="en"?"Tap the lyrics or Next to continue":"Gusa maneno au Ifuatayo kuendelea";
+  pageActions.style.display=focusReading?"none":"flex";
+  hymnActions.style.display=focusReading?"none":"flex";
+  pageActions.children[0].textContent=t.previous;
+  pageActions.children[1].textContent=currentPage===pages.length-1?(language==="en"?"Finish ✓":"Maliza ✓"):t.next;
+ }
+ if(!focusReading){
+  hymnActions.style.display="flex";
+  hymnActions.children[0].textContent=t.previousHymn;
+  hymnActions.children[1].textContent=t.nextHymn;
+ }
+ readerFavButton.textContent=favourites.includes(h.id)?(language==="en"?"♥ Saved Favourite":"♥ Imehifadhiwa"):t.favourite;
+ document.querySelector(".back-button").textContent=t.back;
+ screenBtn.textContent=t.fullscreen;
+}
+
+function changePage(next){
+ const h=hymns.find(x=>x.id===currentId);
+ if(!h||pageChanging||(!focusReading&&wholeSongMode))return;
+ const pages=focusReading?fullscreenPages(h):currentPages(h);
+ if(next<0||next>=pages.length)return;
+ pageChanging=true;lyrics.classList.add("changing");
+ setTimeout(()=>{currentPage=next;showReaderContent();lyrics.classList.remove("changing");pageChanging=false},250);
+}
+function advancePage(){
+ const h=hymns.find(x=>x.id===currentId);
+ if(!h||pageChanging||(wholeSongMode&&!focusReading))return;
+ const pages=focusReading?fullscreenPages(h):currentPages(h);
+ if(currentPage<pages.length-1)changePage(currentPage+1);
+ else if(!focusReading)closeHymn();
+}
+function previousPage(){if(currentPage>0)changePage(currentPage-1)}
+function toggleWholeSong(){if(focusReading)return;wholeSongMode=!wholeSongMode;currentPage=0;showReaderContent()}
+
+async function toggleFullscreen(){
+ if(focusReading){leaveFocusMode();return}
+ focusReading=true;wholeSongMode=false;currentPage=0;pageChanging=false;
+ reader.classList.add("focus-reading");showReaderContent();
+ try{if(reader.requestFullscreen)await reader.requestFullscreen();else if(reader.webkitRequestFullscreen)reader.webkitRequestFullscreen()}catch(e){}
+}
+function leaveFocusMode(event){
+ if(event){event.preventDefault();event.stopPropagation()}
+ focusReading=false;wholeSongMode=false;currentPage=0;pageChanging=false;
+ reader.classList.remove("focus-reading");showReaderContent();
+ try{
+  if(document.fullscreenElement&&document.exitFullscreen){const p=document.exitFullscreen();if(p&&p.catch)p.catch(()=>{})}
+  else if(document.webkitFullscreenElement&&document.webkitExitFullscreen)document.webkitExitFullscreen();
+ }catch(e){}
+}
+document.addEventListener("fullscreenchange",()=>{
+ if(!document.fullscreenElement&&focusReading){focusReading=false;wholeSongMode=false;currentPage=0;reader.classList.remove("focus-reading");showReaderContent()}
+});
+document.addEventListener("webkitfullscreenchange",()=>{
+ if(!document.webkitFullscreenElement&&focusReading){focusReading=false;wholeSongMode=false;currentPage=0;reader.classList.remove("focus-reading");showReaderContent()}
+});
+function closeHymn(){
+ clearTimeout(openingTimer);focusReading=false;
+ try{if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{});else if(document.webkitFullscreenElement&&document.webkitExitFullscreen)document.webkitExitFullscreen()}catch(e){}
+ songIntro.style.display="none";reader.classList.remove("visible","focus-reading");reader.style.display="none";
+ currentId=null;currentPage=0;pageChanging=false;wholeSongMode=false;render();
+}
+function nextHymn(){const i=hymns.findIndex(h=>h.id===currentId);if(i<hymns.length-1)openHymn(hymns[i+1].id)}
+function previousHymn(){const i=hymns.findIndex(h=>h.id===currentId);if(i>0)openHymn(hymns[i-1].id)}
+
+function toggleFavourite(id){
+ if(id===null||id===undefined)return;
+ favourites=favourites.includes(id)?favourites.filter(x=>x!==id):[...favourites,id];
+ localStorage.setItem("mwipaFav",JSON.stringify(favourites));render();
+ if(currentId===id)showReaderContent();
+}
+
+function toggleSettings(){
+ const opening=settingsPanel.style.display!=="block";
+ settingsPanel.style.display=opening?"block":"none";
+ if(opening){populateSongSelector();loadEditor();settingsPanel.scrollIntoView({behavior:"smooth",block:"start"})}
+}
+function populateSongSelector(){
+ const previous=editSong.value;
+ editSong.innerHTML=hymns.map(h=>`<option value="${h.id}">${escapeHTML(h.number)} - ${escapeHTML(h.en)}</option>`).join("");
+ if(previous&&hymns.some(h=>String(h.id)===previous))editSong.value=previous;
+}
+function nextVerseNumber(sections,lang){
+ const prefix=lang==="sw"?"BETI":"VERSE";let highest=0;
+ sections.forEach(s=>{const match=String(s.label||"").match(new RegExp("^"+prefix+"\\s*(\\d+)","i"));if(match)highest=Math.max(highest,Number(match[1]))});
+ return highest+1;
+}
+function displayEditedSections(){
+ lyricsSections.innerHTML=editedSections.map((s,i)=>`
+ <div class="section-card">
+  <strong>${escapeHTML(s.label)}</strong><p>${escapeHTML(s.text)}</p>
+  <div class="settings-actions">
+   <button class="save-lyrics" onclick="editOneSection(${i})">${translations[language].edit}</button>
+   <button class="reset-lyrics" onclick="removeEditedSection(${i})">${translations[language].remove}</button>
+  </div>
+ </div>`).join("");
+}
+function editOneSection(i){
+ const s=editedSections[i];if(!s)return;
+ editingSectionIndex=i;sectionLyrics.value=s.text;
+ sectionType.value=/CHORUS|REFRAIN|KIITIKIO/i.test(s.label)?"CHORUS":"VERSE";
+ sectionAddButton.textContent=translations[language].saveSection;
+ sectionCancelButton.textContent=translations[language].cancel;
+ sectionLyrics.scrollIntoView({behavior:"smooth",block:"center"});
+}
+function cancelSectionEdit(){
+ editingSectionIndex=-1;sectionLyrics.value="";
+ sectionAddButton.textContent=translations[language].add;
+ sectionCancelButton.textContent=translations[language].clear;
+}
+function addLyricsSection(){
+ const text=sectionLyrics.value.trim(),type=sectionType.value,lang=editLanguage.value;
+ if(!text){settingsMessage.textContent=language==="en"?"Enter lyrics for this section first.":"Andika maneno ya sehemu hii kwanza.";return}
+ if(editingSectionIndex>=0){
+  const old=editedSections[editingSectionIndex];
+  let label=old.label;
+  if(type==="CHORUS")label=lang==="sw"?"KIITIKIO":"CHORUS";
+  else if(/CHORUS|REFRAIN|KIITIKIO/i.test(label))label=(lang==="sw"?"BETI ":"VERSE ")+nextVerseNumber(editedSections,lang);
+  editedSections[editingSectionIndex]={label,text};
+  cancelSectionEdit();displayEditedSections();
+  settingsMessage.textContent=translations[language].edited;return;
+ }
+ let label=type==="CHORUS"?(lang==="sw"?"KIITIKIO":"CHORUS"):(lang==="sw"?"BETI ":"VERSE ")+nextVerseNumber(editedSections,lang);
+ editedSections.push({label,text});sectionLyrics.value="";
+ displayEditedSections();settingsMessage.textContent=translations[language].added;
+}
+function removeEditedSection(i){
+ editedSections.splice(i,1);
+ if(editingSectionIndex===i)cancelSectionEdit();
+ else if(editingSectionIndex>i)editingSectionIndex--;
+ displayEditedSections();
+}
+function clearLyricsSections(){
+ if(editingSectionIndex>=0){cancelSectionEdit();return}
+ editedSections=[];displayEditedSections();sectionLyrics.value="";
+}
+function loadEditor(){
+ const id=Number(editSong.value),lang=editLanguage.value,h=hymns.find(x=>x.id===id);
+ if(!h)return;
+ editSongTitle.value=lang==="en"?h.en:h.sw;
+ const pages=currentPages(h,lang);
+ editedSections=pages.filter(p=>p.text!=="Lyrics unavailable").map(p=>({label:p.label,text:p.text}));
+ cancelSectionEdit();displayEditedSections();
+ settingsMessage.textContent=pages.some(p=>p.text==="Lyrics unavailable")?(language==="en"?"Lyrics unavailable. Add the correct lyrics below.":"Maneno hayapatikani. Ongeza maneno sahihi hapa chini."):
+ "";
+}
+function saveEditedLyrics(){
+ const id=Number(editSong.value),lang=editLanguage.value,h=hymns.find(x=>x.id===id),title=editSongTitle.value.trim();
+ if(!h)return;
+ if(!title||title.toLowerCase()==="lyrics unavailable"){settingsMessage.textContent="Enter the correct song title.";return}
+ if(!editedSections.length){settingsMessage.textContent="Add at least one verse or chorus before saving.";return}
+ const edits=readStore("mwipaLyrics",{}),titles=readStore("mwipaSongTitles",{});
+ edits[id+"_"+lang]=editedSections.map(s=>({label:s.label,text:s.text}));
+ titles[id+"_"+lang]=title;
+ try{
+  localStorage.setItem("mwipaLyrics",JSON.stringify(edits));
+  localStorage.setItem("mwipaSongTitles",JSON.stringify(titles));
+ }catch(e){settingsMessage.textContent="Could not save. Device storage may be full.";return}
+ if(lang==="en")h.en=title;else h.sw=title;
+ settingsMessage.textContent=language==="en"?"Song title and lyrics saved successfully on this device.":"Kichwa cha wimbo na maneno vimehifadhiwa kwenye kifaa hiki.";
+ if(currentId===id){currentPage=0;wholeSongMode=false;if(language===lang)showReaderContent()}
+ populateSongSelector();render();
+}
+function resetEditedLyrics(){
+ const id=Number(editSong.value),lang=editLanguage.value,edits=readStore("mwipaLyrics",{}),h=hymns.find(x=>x.id===id);
+ delete edits[id+"_"+lang];localStorage.setItem("mwipaLyrics",JSON.stringify(edits));
+ const titles=readStore("mwipaSongTitles",{});
+ delete titles[id+"_"+lang];localStorage.setItem("mwipaSongTitles",JSON.stringify(titles));
+ loadCustomHymns();
+ loadEditor();settingsMessage.textContent=language==="en"?"Saved edits for this language have been cleared.":"Mabadiliko ya lugha hii yameondolewa.";
+ if(currentId===id){currentPage=0;showReaderContent()}render();
+}
+
+function displayNewSections(){
+ newSectionsDisplay.innerHTML=["en","sw"].map(l=>newSongSections[l].length?`<div class="section-card"><strong>${l==="en"?"English":"Kiswahili"} sections</strong>${newSongSections[l].map((s,i)=>`<div class="section-card"><strong>${escapeHTML(s.label)}</strong><p>${escapeHTML(s.text)}</p><button class="reset-lyrics" onclick="removeNewSection('${l}',${i})">${translations[language].remove}</button></div>`).join("")}</div>`:"").join("");
+}
+function addNewSongSection(){
+ const lang=newLanguage.value,type=newSectionType.value,text=newSectionLyrics.value.trim();
+ if(!text){newHymnMessage.textContent="Enter the lyrics for this section first.";return}
+ let label=type==="CHORUS"?(lang==="sw"?"KIITIKIO":"CHORUS"):(lang==="sw"?"BETI ":"VERSE ")+nextVerseNumber(newSongSections[lang],lang);
+ newSongSections[lang].push({label,text});newSectionLyrics.value="";displayNewSections();
+ newHymnMessage.textContent="Section added. You can add another verse or chorus.";
+}
+function removeNewSection(lang,i){newSongSections[lang].splice(i,1);displayNewSections()}
+function clearNewSongSections(){newSongSections={en:[],sw:[]};displayNewSections();newHymnMessage.textContent="All new song sections cleared."}
+function addNewHymn(){
+ const en=newEnglishTitle.value.trim(),sw=newSwahiliTitle.value.trim(),message=newHymnMessage;
+ if(!en||!sw){message.textContent="Enter both the English and Kiswahili song titles.";return}
+ if(!newSongSections.en.length&&!newSongSections.sw.length){message.textContent="Add at least one verse or chorus in either language.";return}
+ const id=Math.max(...hymns.map(h=>Number(h.id)||0))+1;
+ const song={id,number:String(id).padStart(3,"0"),en,sw,enPages:newSongSections.en.length?newSongSections.en.slice():unavailablePages(),swPages:newSongSections.sw.length?newSongSections.sw.slice():unavailablePages()};
+ const custom=readStore("mwipaCustomHymns",[]);custom.push(song);
+ try{localStorage.setItem("mwipaCustomHymns",JSON.stringify(custom))}catch(e){message.textContent="Could not save. Device storage may be full.";return}
+ hymns.push(song);newEnglishTitle.value="";newSwahiliTitle.value="";clearNewSongSections();
+ message.textContent="New hymn saved successfully. Song number: "+song.number;
+ populateSongSelector();editSong.value=String(id);render();
+}
+
+/* COPY UPDATED APP CODE INSTEAD OF DOWNLOADING A BLOB */
+async function exportUpdatedApp(){
+ try{
+  const data={
+   mwipaLyrics:localStorage.getItem("mwipaLyrics"),
+   mwipaSongTitles:localStorage.getItem("mwipaSongTitles"),
+   mwipaCustomHymns:localStorage.getItem("mwipaCustomHymns"),
+   mwipaFav:localStorage.getItem("mwipaFav")
+  };
+
+  const clone=document.documentElement.cloneNode(true);
+  const clonedSettings=clone.querySelector("#settingsPanel");
+  if(clonedSettings)clonedSettings.style.display="none";
+  const clonedReader=clone.querySelector("#reader");
+  if(clonedReader){clonedReader.style.display="none";clonedReader.classList.remove("visible","focus-reading")}
+  const clonedIntro=clone.querySelector("#songIntro");
+  if(clonedIntro){clonedIntro.style.display="none";clonedIntro.classList.remove("show")}
+
+  let source="<!DOCTYPE html>\n"+clone.outerHTML;
+  const seed='<script>(function(){var d='+JSON.stringify(data)+';Object.keys(d).forEach(function(k){if(d[k]!==null)localStorage.setItem(k,d[k]);});})();<\/script>';
+  const marker=source.lastIndexOf("<script>");
+  if(marker<0)throw new Error("Script not found");
+  source=source.slice(0,marker)+seed+source.slice(marker);
+
+  let copied=false;
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+   try{await navigator.clipboard.writeText(source);copied=true}catch(e){}
+  }
+
+  if(!copied){
+   const area=document.createElement("textarea");
+   area.value=source;
+   area.setAttribute("readonly","");
+   area.style.position="fixed";
+   area.style.left="-9999px";
+   area.style.top="0";
+   document.body.appendChild(area);
+   area.focus();
+   area.select();
+   area.setSelectionRange(0,area.value.length);
+   try{copied=document.execCommand("copy")}catch(e){copied=false}
+   area.remove();
+  }
+
+  settingsMessage.textContent=copied
+   ?"Updated app code copied! Open index.html in Acode, select all, and paste the copied code."
+   :"Copy was blocked by the browser. Please try again or use the browser's copy permission.";
+ }catch(e){
+  settingsMessage.textContent="Could not prepare the updated code. Please try again.";
+ }
+}
+
+loadCustomHymns();
+populateSongSelector();
+render();
+applyLanguage();
 </script>
-
 </body>
 </html>
