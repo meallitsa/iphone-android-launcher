@@ -7,10 +7,10 @@
     </queries>
 
     <application
-        android:allowBackup="false"
-        android:label="Mwipa hymnal"
-        android:theme="@android:style/Theme.Material.Light.NoActionBar">
-
+    android:allowBackup="false"
+    android:label="MWIPA HOME HYMNAL"
+    android:icon="@drawable/ic_launcher"
+    android:theme="@android:style/Theme.Material.Light.NoActionBar">
         <activity
             android:name=".MainActivity"
             android:exported="true">
